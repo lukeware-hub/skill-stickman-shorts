@@ -17,7 +17,7 @@ After this skill the agent can guide a person, from an empty page to a published
 
 ## Method
 
-Run the stages in order and let the person adjust the story and the cast before anything is generated. Every stage names the capability it needs; the tool is picked in "Choosing the technology (at run time)".
+Bullets marked "(forge advice)" are not from the videos. Run the stages in order and let the person adjust the story and the cast before anything is generated. Every stage names the capability it needs; the tool is picked in "Choosing the technology (at run time)".
 
 ### Stage 1: Brief
 
@@ -25,7 +25,10 @@ Run the stages in order and let the person adjust the story and the cast before 
 - Input: the person's wishes.
 - Output: duration, language, format, theme (own idea or a shortlist), plus the clip count (duration divided by the clip length).
 - Capability needed: none (a conversation).
-- Quality checks: ask once, as multiple choice with a recommendation. Recommend the shortest duration when generation credits are limited, because each extra clip costs retries. State how many clips the plan needs before starting.
+- Agent does: asks the brief questions as one multiple-choice question with a recommendation, computes the clip count and states it.
+- Person does: answers the brief; picks a theme or asks for a shortlist.
+- If no tool is available: ask in plain chat and wait for the answers.
+- Quality checks: ask once, as multiple choice with a recommendation. Recommend the shortest duration when generation credits are limited, because each extra clip costs retries (forge advice). State how many clips the plan needs before starting.
 
 ### Stage 2: Ideation and story
 
@@ -33,7 +36,10 @@ Run the stages in order and let the person adjust the story and the cast before 
 - Input: the brief.
 - Output: ten short ideas to pick from (a number, "more", or "refine idea N"), then the chosen story as short beats with one absurd or emotional situation, one clear escalation, a twist and a closing line.
 - Capability needed: a text writer (language model).
-- Quality checks: the idea is original and not copied from another channel; every beat can be drawn in one image; no invented claims about money or views; the person approves the story before the cast.
+- Agent does: writes the ten ideas and then the full story beats itself, and revises on request.
+- Person does: picks an idea number or asks for changes, and approves the story.
+- If no tool is available: write the text in the chat; nothing else is needed.
+- Quality checks: the idea is original and not copied from another channel; every beat can be drawn in one image; no invented claims about money or views (forge advice); the person approves the story before the cast.
 
 ### Stage 3: Cast and consistent character references
 
@@ -41,6 +47,9 @@ Run the stages in order and let the person adjust the story and the cast before 
 - Input: the approved story.
 - Output: for each character a name, role and fixed appearance (shape, colour, clothes, one distinctive trait), and one reference image each, on a plain light background, one drawing style for all.
 - Capability needed: an image generator, ideally one that can make several images from one request, and that accepts reference images later.
+- Agent does: writes the cast sheet and the image prompts, and, if it can reach an image generator (browser, MCP, connector, local tool), runs them, saves the images to files and proposes the best per character.
+- Person does: signs in or pays for the generator if needed, and approves the cast.
+- If no tool is available: give the copy-ready image prompts and ask the person to generate and share the images.
 - Quality checks: pick the best image per character; keep the base look even if a variation is tempting; check that no character drifts in style from the others; the person approves the cast.
 
 ### Stage 4: Scene split into short clips
@@ -49,6 +58,9 @@ Run the stages in order and let the person adjust the story and the cast before 
 - Input: the story and the cast references.
 - Output: one animation prompt per clip, each naming the characters, the setting, the actions in order, the camera and the style, saying that it continues the previous clip, and saying what the clip must END on.
 - Capability needed: a prompt writer (language model); a video generator that turns text plus reference images, and a start image, into a clip of about ten seconds, vertical.
+- Agent does: writes every clip prompt, and, if it can reach a video generator, submits them in order, extracts the last frame of each clip with any tool it has and feeds it to the next clip, naming the files in order.
+- Person does: signs in, pays credits, and approves each clip.
+- If no tool is available: give the numbered prompts and the rule for saving the last frame, and guide the person clip by clip.
 - Quality checks: continuity is by chaining. Each clip after the first starts from the last frame of the previous clip (save that frame as an image and use it as the start, with the character references if the tool takes them). Keep the background style the same across clips. Name the files in order (01, 02, 03). Regenerate only a bad clip, then redo the clips after it, because their start frame changed.
 
 ### Stage 5: Narration script and voice
@@ -57,7 +69,10 @@ Run the stages in order and let the person adjust the story and the cast before 
 - Input: the clip list.
 - Output: plain narration text and one audio file.
 - Capability needed: a text-to-speech engine with a voice in the story's language and accent, preferably with expressive delivery.
-- Quality checks: no time codes, scene headings, stage notes or numbers left in the text; about 25 to 30 spoken words per ten-second clip, shorter is safer; shorten the script instead of speeding the voice up; choose a voice that fits the tone; turn on delivery cues if the tool offers them; generate, listen to the takes and keep the better one.
+- Agent does: writes the clean narration text, and, if it can reach a text-to-speech engine, generates the takes and saves them as files.
+- Person does: signs in or pays for the voice tool, listens and picks the take.
+- If no tool is available: give the narration text ready to paste and guide the person in the chosen tool.
+- Quality checks: no time codes, scene headings, stage notes or numbers left in the text; about 25 to 30 spoken words per ten-second clip, shorter is safer (forge advice); shorten the script instead of speeding the voice up; choose a voice that fits the tone; turn on delivery cues if the tool offers them; generate, listen to the takes and keep the better one.
 
 ### Stage 6: Background music
 
@@ -65,7 +80,10 @@ Run the stages in order and let the person adjust the story and the cast before 
 - Input: the story's mood.
 - Output: a short instrumental track.
 - Capability needed: a music generator or a licensed track library.
-- Quality checks: instrumental, calm, mysterious or curious as the story needs; ask for no explosions or sudden hits so nothing startles; try a few times until it fits; check the licence allows publishing.
+- Agent does: writes the music prompt, and, if it can reach a music generator, generates a few tracks and saves them.
+- Person does: signs in, listens, picks the track and confirms the licence.
+- If no tool is available: give the music prompt and the licence reminder.
+- Quality checks: instrumental, calm, mysterious or curious as the story needs; ask for no explosions or sudden hits so nothing startles; try a few times until it fits; check the licence allows publishing (forge advice).
 
 ### Stage 7: Edit, sync, captions and levels
 
@@ -73,6 +91,9 @@ Run the stages in order and let the person adjust the story and the cast before 
 - Input: the clips in order, the narration, the music.
 - Output: the finished vertical video file.
 - Capability needed: a video editor (timeline, captions, export).
+- Agent does: if it can run a video editor or command-line tools, assembles clips, narration, music and captions and exports the file; it writes the caption text and the edit instructions in every case.
+- Person does: reviews the result, and does the editing in a graphical editor the agent cannot drive.
+- If no tool is available: give a numbered edit checklist (order, trims, levels, captions, export) for the person to follow.
 - Quality checks: clips in order; trim narration or clips until voice and picture match, and listen through to the end; music well under the voice (raise the voice a little if needed); captions on, bold, sized to fit the screen; the last clip ends on the story's closing line; export at the target format.
 
 ### Stage 8: Thumbnail, titles and description
@@ -81,7 +102,10 @@ Run the stages in order and let the person adjust the story and the cast before 
 - Input: the story and the main character.
 - Output: one thumbnail image (vertical), five title ideas, one description.
 - Capability needed: an image generator and a text writer.
-- Quality checks: the thumbnail shows the main character and the story's key object, big and readable; titles are honest to the story; the description holds no link to the person's own channel unless they give one.
+- Agent does: writes the thumbnail prompt, five titles and the description, and, if it can reach an image generator, makes the thumbnail.
+- Person does: picks the title and approves the thumbnail.
+- If no tool is available: give the prompt and the texts ready to paste.
+- Quality checks: the thumbnail shows the main character and the story's key object, big and readable; titles are honest to the story; the description holds no link to the person's own channel unless they give one (forge advice).
 
 ### Stage 9: Package file and AI-content label
 
@@ -89,7 +113,10 @@ Run the stages in order and let the person adjust the story and the cast before 
 - Input: everything above.
 - Output: one Markdown file with a section per item (story, cast, every prompt, narration, music prompt, thumbnail prompt, titles, description) so each prompt can be copied; a reminder about the label.
 - Capability needed: none.
-- Quality checks: the person is told to turn on the platform's "altered or synthetic content" label when publishing, and to check each tool's terms for commercial use.
+- Agent does: writes the whole package Markdown file to disk (or in the chat if it has no file access) and states the label reminder.
+- Person does: turns on the label when publishing and checks each tool's terms.
+- If no tool is available: paste the package in the chat for the person to save.
+- Quality checks: the person is told to turn on the platform's "altered or synthetic content" label when publishing, and to check each tool's terms for commercial use (forge advice).
 
 ## Choosing the technology (at run time)
 
@@ -102,7 +129,7 @@ Decide the tools with the person, never assume them.
 5. Read `references/examples.md` (next to this file) and suggest the paths it lists for each capability as options, recommended first. Those examples are dated and may be outdated: the person decides, and if an example looks outdated or unavailable, say so and offer a current alternative.
 6. Tell the person that tools and free tiers change quickly, and record the final choices at the top of the package file.
 
-The agent writes the creative material and gives one step at a time when asked; the person does the clicking in the chosen tools unless a tool can be driven directly.
+The agent writes all the creative text, the package file and every prompt, and drives any tool it has access to (files, browser, MCP, connectors); the person does only what the agent cannot, such as signing in, paying and approving.
 
 ## Quality checks
 
@@ -112,7 +139,7 @@ The agent writes the creative material and gives one step at a time when asked; 
 - Narration length fits the total clip length; it has no markers or notes.
 - Music never covers the voice and has no sudden hit.
 - Captions are readable inside the screen; the file has the target format and the right order.
-- The AI-content label and the licence terms were mentioned.
+- The AI-content label and the licence terms were mentioned (forge advice).
 
 ## Pitfalls
 
@@ -121,11 +148,11 @@ The agent writes the creative material and gives one step at a time when asked; 
 - Narration longer than the picture: shorten the text first.
 - Leftover time codes or headings in the narration text get read aloud or break the delivery.
 - A character that changes outfit or style between clips: keep the base look.
-- Copying another channel's story or characters; ideas must be original.
-- Inventing earnings or view claims.
+- Copying another channel's story or characters; ideas must be original (forge advice).
+- Inventing earnings or view claims (forge advice).
 - Trusting any tool name or free tier as current: confirm with the person.
 
 ## Sources
 
 
-The videos' own master prompts were not shown on screen; this skill authors its own.
+Method summarised in own words; the videos belong to their authors. The videos' own master prompts were not shown on screen; this skill authors its own.

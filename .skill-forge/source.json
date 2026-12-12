@@ -1,0 +1,16 @@
+{
+  "type": "method",
+  "sources": [
+    {
+      "url": "https://www.youtube.com/watch?v=<id>",
+      "channel": "<channel>",
+      "date": "2026-12-12"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=<id>",
+      "channel": "<channel>",
+      "date": "2026-12-12"
+    }
+  ],
+  "forge_version": "0.2.0"
+}

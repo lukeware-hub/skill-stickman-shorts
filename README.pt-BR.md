@@ -27,9 +27,11 @@ As ferramentas não fazem parte da skill: na hora de rodar ela lista o que cada 
 Esta skill foi aprendida de:
 
 
+Método resumido com palavras próprias; os vídeos pertencem aos seus autores.
+
 ## Requisitos
 
-- [Claude Code](https://docs.claude.com/en/docs/claude-code)
+- [Claude Code](https://docs.claude.com/en/docs/claude-code) ou Claude Cowork (o app desktop do Claude)
 
 ## Instalação
 
@@ -49,6 +51,8 @@ claude plugin install skill-stickman-shorts@skill-stickman-shorts
 
 **Opção C: peça ao Claude.** Diga: "instale o plugin skill-stickman-shorts do marketplace lukeware-hub/skill-stickman-shorts".
 O Claude roda os comandos da opção B.
+
+**Opção D: app desktop do Claude / Cowork.** Nas configurações de plugins do app, adicione o marketplace `lukeware-hub/skill-stickman-shorts` e instale `skill-stickman-shorts`, ou peça ao Claude lá: "instale o plugin skill-stickman-shorts do marketplace lukeware-hub/skill-stickman-shorts". O caminho exato do menu pode mudar entre versões do app; se não achar, use o jeito de pedir ao Claude.
 
 Depois **abra uma nova sessão do Claude Code** (ou reinicie o app) para a skill carregar. Confira com
 `claude plugin list`: deve aparecer `skill-stickman-shorts@skill-stickman-shorts`, status enabled.
