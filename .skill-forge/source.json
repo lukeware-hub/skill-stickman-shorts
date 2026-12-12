@@ -1,16 +1,9 @@
 {
   "type": "method",
-  "sources": [
-    {
-      "url": "https://www.youtube.com/watch?v=<id>",
-      "channel": "<channel>",
-      "date": "2026-12-12"
-    },
-    {
-      "url": "https://www.youtube.com/watch?v=<id>",
-      "channel": "<channel>",
-      "date": "2026-12-12"
-    }
+  "source_fingerprints": [
+    "146a9b315edd2affd7b9d3760e378c81e4cbce8372faf7b0b4a3744d3c66c6dd",
+    "a3df1bf18c1c2d5679f35b2771e239c4e8dda94e4c50716bc2a686a4130215e0"
   ],
-  "forge_version": "0.2.0"
+  "date": "2026-12-12",
+  "forge_version": "0.3.0"
 }

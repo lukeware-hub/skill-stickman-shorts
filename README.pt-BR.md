@@ -22,13 +22,6 @@ Depois desta skill o agente sabe guiar você de uma página vazia até um short 
 
 As ferramentas não fazem parte da skill: na hora de rodar ela lista o que cada etapa precisa, detecta o que você tem e pede que você escolha.
 
-## Vídeos de origem
-
-Esta skill foi aprendida de:
-
-
-Método resumido com palavras próprias; os vídeos pertencem aos seus autores.
-
 ## Requisitos
 
 - [Claude Code](https://docs.claude.com/en/docs/claude-code) ou Claude Cowork (o app desktop do Claude)
@@ -74,9 +67,9 @@ etapa precisa, detecta o que você já tem e pergunta qual tecnologia usar.
 - Não edita um vídeo que você já tem nem baixa vídeos.
 - Não promete créditos grátis nem ganhos; as faixas gratuitas mudam.
 
-## Exemplos vistos na fonte (podem estar desatualizados)
+## Exemplos (podem estar desatualizados)
 
-Vistos em dois vídeos de novembro de 2026; são exemplos, não requisitos, e podem estar desatualizados:
+São exemplos, não requisitos, e podem estar desatualizados:
 
 - Chatbots para história e prompts: ChatGPT (também Gemini ou Claude).
 - Imagens e clipes de vídeo: Google Flow (Omni Flash para vídeo, Nano Banana para imagens).
@@ -84,7 +77,7 @@ Vistos em dois vídeos de novembro de 2026; são exemplos, não requisitos, e po
 - Música: opção de música do Gemini.
 - Edição: CapCut (também Premiere ou Final Cut).
 - Exemplos por etapa (ferramentas, configurações, padrões de prompt) estão em `skills/stickman-shorts/references/examples.md`; a skill os oferece como opções na hora de rodar.
-- Os dois vídeos distribuíam um prompt mestre pronto (por comentário ou página na Hotmart); esta skill não usa nenhum deles e escreve o próprio.
+- Esta skill escreve os próprios prompts a partir das descrições das etapas.
 
 ## Atualizar e desinstalar
 

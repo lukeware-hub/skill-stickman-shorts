@@ -17,7 +17,7 @@ After this skill the agent can guide a person, from an empty page to a published
 
 ## Method
 
-Bullets marked "(forge advice)" are not from the videos. Run the stages in order and let the person adjust the story and the cast before anything is generated. Every stage names the capability it needs; the tool is picked in "Choosing the technology (at run time)".
+Bullets marked "(forge advice)" are not part of the method. Run the stages in order and let the person adjust the story and the cast before anything is generated. Every stage names the capability it needs; the tool is picked in "Choosing the technology (at run time)".
 
 ### Stage 1: Brief
 
@@ -45,7 +45,7 @@ Bullets marked "(forge advice)" are not from the videos. Run the stages in order
 
 - Goal: the same character in every shot.
 - Input: the approved story.
-- Output: for each character a name, role (forge advice) and fixed appearance (shape, colour, clothes, one distinctive trait (forge advice)), and one reference image each, made as a character sheet (the videos did this), one drawing style for all.
+- Output: for each character a name, role (forge advice) and fixed appearance (shape, colour, clothes, one distinctive trait (forge advice)), and one reference image each, made as a character sheet, one drawing style for all.
 - Capability needed: an image generator, ideally one that can make several images from one request, and that accepts reference images later.
 - Agent does: writes the cast sheet and the image prompts, and, if it can reach an image generator (browser, MCP, connector, local tool), runs them, saves the images to files and proposes the best per character.
 - Person does: signs in or pays for the generator if needed, and approves the cast.
@@ -54,7 +54,7 @@ Bullets marked "(forge advice)" are not from the videos. Run the stages in order
 
 ### Stage 4: Scene split into short clips
 
-- Goal: a story told in clips short enough for the generator, joined without a visible jump, in the look the videos used: simple 2D characters over 3D-like backgrounds, the characters acting out exactly what the narrator says.
+- Goal: a story told in clips short enough for the generator, joined without a visible jump, in this look: simple 2D characters over 3D-like backgrounds, the characters acting out exactly what the narrator says.
 - Input: the story and the approved cast reference images.
 - Output: first a clip split (which part of the story goes in which clip), which the person approves; then one animation prompt per clip, each naming the characters, the setting and the actions in order; in forge advice, also the camera and the style, a note that it continues the previous clip, and what the clip must END on.
 - Capability needed: a prompt writer (language model); a video generator that turns text plus reference images, and a start image, into a clip of about ten seconds, vertical.
@@ -111,7 +111,7 @@ Bullets marked "(forge advice)" are not from the videos. Run the stages in order
 
 - Goal: nothing is lost and the content is disclosed.
 - Input: everything above.
-- Output: one Markdown file with a section per item (story, cast, every prompt, narration, music prompt, thumbnail prompt, titles, description) so each prompt can be copied (forge advice: the videos made no package file); a reminder about the label.
+- Output: one Markdown file with a section per item (story, cast, every prompt, narration, music prompt, thumbnail prompt, titles, description) so each prompt can be copied (forge advice); a reminder about the label.
 - Capability needed: none.
 - Agent does: writes the whole package Markdown file to disk (or in the chat if it has no file access) (forge advice) and states the label reminder.
 - Person does: turns on the label when publishing and checks each tool's terms.
@@ -151,8 +151,3 @@ The agent writes all the creative text, the package file and every prompt, and d
 - Copying another channel's story or characters; ideas must be original (forge advice).
 - Inventing earnings or view claims (forge advice).
 - Trusting any tool name or free tier as current: confirm with the person.
-
-## Sources
-
-
-Method summarised in own words; the videos belong to their authors. The videos' own master prompts were not shown on screen; this skill authors its own.

@@ -1,4 +1,4 @@
-# Tool, product, vendor and model names seen in the source video, one per line.
+# Tool, product, vendor and model names named in the examples, one per line.
 # check_skill.py fails if any appears in SKILL.md outside the Sources section.
 ChatGPT
 Gemini
@@ -11,4 +11,3 @@ Eleven Labs
 CapCut
 Premiere
 Final Cut
-Hotmart

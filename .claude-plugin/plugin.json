@@ -1,6 +1,6 @@
 {
   "name": "skill-stickman-shorts",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Teaches the method for making a faceless animated story short (stickman or 2D characters): story, consistent cast, short clips chained by last frame, expressive narration, calm music, edit, thumbnail, titles and the AI-content label. The technology is chosen with you at run time.",
   "author": {
     "name": "lukeware-hub"

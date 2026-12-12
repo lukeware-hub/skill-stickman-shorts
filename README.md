@@ -22,13 +22,6 @@ After this skill the agent can guide you from an empty page to a finished facele
 
 The tools are not part of the skill: at run time it lists what each stage needs, detects what you have and asks you to choose.
 
-## Source videos
-
-This skill was learned from:
-
-
-Method summarised in own words; the videos belong to their authors.
-
 ## Requirements
 
 - [Claude Code](https://docs.claude.com/en/docs/claude-code) or Claude Cowork (the Claude desktop app)
@@ -74,9 +67,9 @@ needs, detects what you already have and asks you to choose the technology.
 - It does not edit a video you already have or download videos.
 - It cannot promise free credits or earnings; free tiers change.
 
-## Examples seen in the source (may be outdated)
+## Examples (may be outdated)
 
-As seen in two videos from November 2026; these are examples, not requirements, and they may be outdated:
+These are examples, not requirements, and they may be outdated:
 
 - Chatbots for the story and prompts: ChatGPT (also Gemini or Claude).
 - Images and video clips: Google Flow (Omni Flash for video, Nano Banana for images).
@@ -84,7 +77,7 @@ As seen in two videos from November 2026; these are examples, not requirements, 
 - Music: Gemini's music option.
 - Edit: CapCut (also Premiere or Final Cut).
 - Per-stage examples (tools, settings, prompt patterns) are in `skills/stickman-shorts/references/examples.md`; the skill offers them as options at run time.
-- Both videos gave away a ready-made master prompt (through a comment or a Hotmart page); this skill does not use them and writes its own.
+- This skill writes its own prompts from the stage descriptions.
 
 ## Update and uninstall
 
