@@ -1,75 +1,130 @@
 ---
 name: stickman-shorts
-description: Use when the user wants to make a faceless AI animated short (stickman / 2D character story) with free tools: script and prompts via a chatbot, character images and clips in Google Flow, narration in ElevenLabs, music, CapCut edit, thumbnail and title ('cria um vídeo de boneco de palito', 'vídeo de stickman com IA', 'short animado com IA de graça', 'canal dark animado', 'roteiro e prompts para Google Flow').
+description: Use when the user wants to make a faceless animated story short (stickman or simple 2D characters, no person on camera): story, cast, consistent characters, short chained clips, narration, music, edit, thumbnail and titles ('cria um vídeo de boneco de palito', 'vídeo de stickman com IA', 'short animado com IA', 'canal dark animado').
 ---
 
 # stickman-shorts
 
-Make a faceless animated short (stickman or simple 2D characters) with free AI tools. Claude does the creative work (story, cast, prompts, narration, thumbnail, titles). The user does the clicking in Google Flow, ElevenLabs, a music tool and CapCut. Reply in the user's language.
+## What the agent learns
+
+After this skill the agent can guide a person, from an empty page to a published file, through making a faceless animated story short (stickman or simple 2D characters over a simple background) with a story that escalates to a twist, a cast that looks the same in every shot, short clips chained into one continuous story, an expressive narration, a calm music bed, an edit, a thumbnail, titles, a description and the AI-content label, using whatever tools the person has.
 
 ## When to use
 
-The user wants a short animated story video with no real person on camera, made with free tools. Not for downloading videos or editing an existing file.
+- The person wants a short animated story video with no real person on camera (a "dark channel" style).
+- Not for downloading videos, editing a file they already have, or live-action footage.
+- Reply in the person's language. Default format is vertical 9:16 unless they say otherwise.
 
-## 1. Ask first (one multiple-choice question, recommended option first)
+## Method
 
-- Duration: 30 s to 1 min (recommended: 30 s = 3 clips, the cheapest in free credits; 1 min = 6 clips).
-- Language of the story and narration.
-- Theme: the user's own, or ten ideas for them to choose from (a number, "more", or "refine idea N"). Good ideas are one absurd situation that escalates and ends with a twist.
+Run the stages in order and let the person adjust the story and the cast before anything is generated. Every stage names the capability it needs; the tool is picked in "Choosing the technology (at run time)".
 
-Format is vertical 9:16 unless the user says otherwise.
+### Stage 1: Brief
 
-## 2. Write the package (Claude is the "master prompt")
+- Goal: fix the few choices that shape everything else.
+- Input: the person's wishes.
+- Output: duration, language, format, theme (own idea or a shortlist), plus the clip count (duration divided by the clip length).
+- Capability needed: none (a conversation).
+- Quality checks: ask once, as multiple choice with a recommendation. Recommend the shortest duration when generation credits are limited, because each extra clip costs retries. State how many clips the plan needs before starting.
 
-Once the idea is chosen, produce, in this order, and let the user adjust the story and cast before the prompts:
+### Stage 2: Ideation and story
 
-1. **Story**: short beats, one clear escalation, a closing line. Number of clips = duration / 10 s.
-2. **Cast**: each character with name, role and a fixed appearance (shape, colour, clothes, one distinctive trait). Keep it identical everywhere.
-3. **Character image prompts**: one prompt per character, a character sheet on a plain light background in 16:9, same drawing style for all (for example simple 2D stickman look).
-4. **Scenes in 10 s clips**: for each clip, an animation prompt that names the characters, the setting, the action in order, the camera and the style, and says what the clip must END on (the next clip starts from that last frame). Say that the story continues the previous clip. Keep 3D or realistic backgrounds consistent between clips.
-5. **Narration script**: plain text, one continuous voice-over matching the clips, no time codes, no scene headings, no stage notes. About 25 to 30 spoken words per 10 s clip in most languages; shorter is safer than longer.
-6. **Thumbnail prompt**: vertical 9:16, the main character and the story's key object, big and readable.
-7. **Five title ideas** and one **description** (no link to the user's own channel unless they give one).
+- Goal: one story that holds attention to the last second.
+- Input: the brief.
+- Output: ten short ideas to pick from (a number, "more", or "refine idea N"), then the chosen story as short beats with one absurd or emotional situation, one clear escalation, a twist and a closing line.
+- Capability needed: a text writer (language model).
+- Quality checks: the idea is original and not copied from another channel; every beat can be drawn in one image; no invented claims about money or views; the person approves the story before the cast.
 
-Save all of it into one Markdown file (suggest `stickman-<topic>.md` in the user's working folder) with a section per item, so every prompt can be copied. Tell the user the file is the whole package.
+### Stage 3: Cast and consistent character references
 
-## 3. Guided manual steps (the user does them; give one step at a time if asked)
+- Goal: the same character in every shot.
+- Input: the approved story.
+- Output: for each character a name, role and fixed appearance (shape, colour, clothes, one distinctive trait), and one reference image each, on a plain light background, one drawing style for all.
+- Capability needed: an image generator, ideally one that can make several images from one request, and that accepts reference images later.
+- Quality checks: pick the best image per character; keep the base look even if a variation is tempting; check that no character drifts in style from the others; the person approves the cast.
 
-**Characters in Google Flow**
-- New project, image mode, paste each character prompt (each as its own generation; the agent mode, if available, can make them all at once). Pick the best image for each, download them. If one needs a variation (another outfit), ask for it in Flow and decide whether to keep the base look; consistency matters more.
+### Stage 4: Scene split into short clips
 
-**Clips in Google Flow**
-- Video mode, the "Ingredients" option, 9:16, 10 s, one output per generation.
-- Clip 1: paste its prompt, attach the character images, generate.
-- Next clips: open the previous clip, save its final frame as an image, use that frame (plus the character images if the tool allows) as the start of the next clip, paste the next prompt, generate. Download each clip, named 01, 02, 03 so the order is not lost.
-- Rejected or odd clips: regenerate only that clip, then redo the clips after it if their start frame changed.
+- Goal: a story told in clips short enough for the generator, joined without a visible jump.
+- Input: the story and the cast references.
+- Output: one animation prompt per clip, each naming the characters, the setting, the actions in order, the camera and the style, saying that it continues the previous clip, and saying what the clip must END on.
+- Capability needed: a prompt writer (language model); a video generator that turns text plus reference images, and a start image, into a clip of about ten seconds, vertical.
+- Quality checks: continuity is by chaining. Each clip after the first starts from the last frame of the previous clip (save that frame as an image and use it as the start, with the character references if the tool takes them). Keep the background style the same across clips. Name the files in order (01, 02, 03). Regenerate only a bad clip, then redo the clips after it, because their start frame changed.
 
-**Narration in ElevenLabs**
-- Text to speech, filter voices by the story's language and accent, pick one that fits the tone, paste the narration script, turn on the automatic emotion tags if offered (they add delivery cues), and delete any leftover time markers or headings from the text before generating. It gives two takes: listen, keep the better, download.
+### Stage 5: Narration script and voice
 
-**Music**
-- In Gemini (music option) or any free music tool: short, instrumental, mysterious and curious ambient, calm, with "no explosions" or sudden hits so it does not startle or cover the voice. Try a few times until it fits.
+- Goal: one continuous, believable voice-over over the picture.
+- Input: the clip list.
+- Output: plain narration text and one audio file.
+- Capability needed: a text-to-speech engine with a voice in the story's language and accent, preferably with expressive delivery.
+- Quality checks: no time codes, scene headings, stage notes or numbers left in the text; about 25 to 30 spoken words per ten-second clip, shorter is safer; shorten the script instead of speeding the voice up; choose a voice that fits the tone; turn on delivery cues if the tool offers them; generate, listen to the takes and keep the better one.
 
-**Edit in CapCut (or any editor)**
-- Import clips and narration, place clips in order, add the narration, listen through and trim the narration or the clips until voice and picture match. Put the music underneath at a low volume (raise the voice a little if needed). Auto captions, choose a bold style and reduce its size to fit the screen. Export.
+### Stage 6: Background music
 
-**Thumbnail**
-- Flow image mode, 9:16, paste the thumbnail prompt, download the best one and upload it with the video.
+- Goal: atmosphere that holds curiosity without covering the voice.
+- Input: the story's mood.
+- Output: a short instrumental track.
+- Capability needed: a music generator or a licensed track library.
+- Quality checks: instrumental, calm, mysterious or curious as the story needs; ask for no explosions or sudden hits so nothing startles; try a few times until it fits; check the licence allows publishing.
 
-## 4. Pitfalls
+### Stage 7: Edit, sync, captions and levels
 
-- Free credits are limited and depend on the model: say how many clips the plan costs before the user starts, and warn that retries use credits.
-- Clip order and frame order: the last frame of clip N must be the first frame of clip N+1. A wrong frame breaks continuity.
-- Narration longer than the clips: shorten the script before generating audio rather than speeding the voice up.
-- Tool and model names (Google Flow, Omni Flash, Nano Banana, ElevenLabs, Gemini music, CapCut) change quickly and free tiers change. Tell the user to pick the current equivalent and not to trust any name here.
-- Do not copy another channel's story or characters; the ideas must be original.
-- Never invent claims about earnings or views.
+- Goal: picture, voice and music that feel like one piece.
+- Input: the clips in order, the narration, the music.
+- Output: the finished vertical video file.
+- Capability needed: a video editor (timeline, captions, export).
+- Quality checks: clips in order; trim narration or clips until voice and picture match, and listen through to the end; music well under the voice (raise the voice a little if needed); captions on, bold, sized to fit the screen; the last clip ends on the story's closing line; export at the target format.
 
-## 5. Publishing
+### Stage 8: Thumbnail, titles and description
 
-The video, voice and images are AI generated. Tell the user to turn on the platform's "altered or synthetic content" label when publishing (YouTube, TikTok and others ask for it) and to check each tool's terms for commercial use.
+- Goal: a package people click on.
+- Input: the story and the main character.
+- Output: one thumbnail image (vertical), five title ideas, one description.
+- Capability needed: an image generator and a text writer.
+- Quality checks: the thumbnail shows the main character and the story's key object, big and readable; titles are honest to the story; the description holds no link to the person's own channel unless they give one.
 
-## Source video
+### Stage 9: Package file and AI-content label
+
+- Goal: nothing is lost and the content is disclosed.
+- Input: everything above.
+- Output: one Markdown file with a section per item (story, cast, every prompt, narration, music prompt, thumbnail prompt, titles, description) so each prompt can be copied; a reminder about the label.
+- Capability needed: none.
+- Quality checks: the person is told to turn on the platform's "altered or synthetic content" label when publishing, and to check each tool's terms for commercial use.
+
+## Choosing the technology (at run time)
+
+Decide the tools with the person, never assume them.
+
+1. List the capabilities the stages need: text writer; image generator (with several outputs and reference images); video generator (text and reference images to a ten-second vertical clip, start from an image, enough free or paid credits); text-to-speech with an expressive voice in the story's language; music generator or licensed library; video editor with captions; a way to save the last frame of a clip.
+2. Detect what the person already has or uses: ask, and check what is installed or logged in when that is possible. Prefer tools with a free tier when the person wants to spend nothing.
+3. For each capability, offer the options as one multiple-choice question: the recommended one first with the reason (fits what they have, free allowance, quality, effort), then at most two others. The person decides.
+4. If a capability has no option the person can use, say so, and offer a manual route or a different stage order instead of inventing a workaround.
+5. Tell the person that tools and free tiers change quickly, and record the final choices at the top of the package file.
+
+The agent writes the creative material and gives one step at a time when asked; the person does the clicking in the chosen tools unless a tool can be driven directly.
+
+## Quality checks
+
+- The story has one escalation and a twist, and is original.
+- Every character looks the same in every clip.
+- Last frame of clip N equals the first frame of clip N+1; no visible jump at the join.
+- Narration length fits the total clip length; it has no markers or notes.
+- Music never covers the voice and has no sudden hit.
+- Captions are readable inside the screen; the file has the target format and the right order.
+- The AI-content label and the licence terms were mentioned.
+
+## Pitfalls
+
+- Free credits are limited and depend on the generator; retries spend them. Say the cost of the plan up front.
+- Wrong clip order or a wrong start frame breaks continuity.
+- Narration longer than the picture: shorten the text first.
+- Leftover time codes or headings in the narration text get read aloud or break the delivery.
+- A character that changes outfit or style between clips: keep the base look.
+- Copying another channel's story or characters; ideas must be original.
+- Inventing earnings or view claims.
+- Trusting any tool name or free tier as current: confirm with the person.
+
+## Sources
 
 
 The videos' own master prompts were not shown on screen; this skill authors its own.

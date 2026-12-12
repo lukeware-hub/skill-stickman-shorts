@@ -4,17 +4,32 @@ English | [Português](README.pt-BR.md)
 
 A Claude Code plugin with one skill, `stickman-shorts`.
 
-Makes a faceless AI animated short (stickman or simple 2D characters) with free tools. Claude writes the story, the cast, the character and clip prompts, the narration, the thumbnail prompt, five titles and a description, and saves it all in one Markdown file. Then it guides you through the manual steps in Google Flow, ElevenLabs, a music tool and CapCut.
+Teaches the method for making a faceless animated story short (stickman or 2D characters): story, consistent cast, short clips chained by last frame, expressive narration, calm music, edit, thumbnail, titles and the AI-content label. The technology is chosen with you at run time.
+
+## What the agent learns
+
+After this skill the agent can guide you from an empty page to a finished faceless animated story short (stickman or simple 2D characters). The method, in tool-neutral stages:
+
+1. Brief: duration, language, format, theme.
+2. Ideation and story: ten ideas, one chosen, with an escalation and a twist.
+3. Cast and consistent character references.
+4. Scene split into short clips, each starting from the last frame of the previous one.
+5. Narration script without timing markers, and an expressive voice.
+6. Calm background music that does not startle.
+7. Edit with sync, captions and levels.
+8. Thumbnail, titles and description.
+9. Package file and the AI-content label.
+
+The tools are not part of the skill: at run time it lists what each stage needs, detects what you have and asks you to choose.
 
 ## Source videos
 
-This skill was learned from two videos (it writes its own prompts; the creators' master prompts were not shown):
+This skill was learned from:
 
 
 ## Requirements
 
 - [Claude Code](https://docs.claude.com/en/docs/claude-code)
-- Free accounts of the tools you will use by hand: Google Flow (character images and clips), ElevenLabs (narration), Gemini or another music tool, and CapCut or any video editor.
 
 ## Install
 
@@ -40,19 +55,31 @@ Then **start a new Claude Code session** (or restart the app) so the skill is lo
 
 ## Use it
 
-Ask Claude Code in your own words; the skill is chosen from its description. Examples:
+Ask Claude Code in your own words; the skill is chosen from its description. At run time it lists what each stage
+needs, detects what you already have and asks you to choose the technology.
 
-- "faz um short de boneco de palito sobre a história do Egito"
-- "cria um vídeo animado de stickman com IA grátis"
-- "roteiro e prompts para Google Flow de um canal dark animado"
-
-Claude asks the duration (30 s to 1 min), the language and the theme (or offers 10 ideas), writes the package, then walks you through the tools.
+| You ask | What happens |
+|---|---|
+| "cria um vídeo de boneco de palito" | It asks the brief, proposes ten ideas, then builds story, cast, prompts and narration. |
+| "stickman AI short, 30 seconds, free tools" | It plans three chained clips and asks which tools you want for each capability. |
+| "canal dark animado, ideias de história" | It stops at ideation and gives ten ideas to pick from. |
 
 ## Limits
 
-- Claude does not generate the video itself: you run Google Flow, ElevenLabs and CapCut by hand.
-- Free credits and tool or model names (Omni Flash, Nano Banana, etc.) change often; use the current equivalent.
-- Everything produced is AI generated: mark it as synthetic or altered content when you publish.
+- It does not generate media itself; it writes the material and guides the tools you choose.
+- It does not edit a video you already have or download videos.
+- It cannot promise free credits or earnings; free tiers change.
+
+## Examples seen in the source (may be outdated)
+
+As seen in two videos from November 2026; these are examples, not requirements, and they may be outdated:
+
+- Chatbots for the story and prompts: ChatGPT (also Gemini or Claude).
+- Images and video clips: Google Flow (Omni Flash for video, Nano Banana for images).
+- Narration: ElevenLabs.
+- Music: Gemini's music option.
+- Edit: CapCut (also Premiere or Final Cut).
+- Both videos gave away a ready-made master prompt (through a comment or a Hotmart page); this skill does not use them and writes its own.
 
 ## Update and uninstall
 

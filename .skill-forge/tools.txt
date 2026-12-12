@@ -1,0 +1,14 @@
+# Tool, product, vendor and model names seen in the source video, one per line.
+# check_skill.py fails if any appears in SKILL.md outside the Sources section.
+ChatGPT
+Gemini
+Claude
+Google Flow
+Omni Flash
+Nano Banana
+ElevenLabs
+Eleven Labs
+CapCut
+Premiere
+Final Cut
+Hotmart

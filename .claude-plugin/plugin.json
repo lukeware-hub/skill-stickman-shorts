@@ -1,7 +1,7 @@
 {
   "name": "skill-stickman-shorts",
   "version": "0.1.0",
-  "description": "Use when the user wants to make a faceless AI animated short (stickman / 2D character story) with free tools: script and prompts via a chatbot, character images and clips in Google Flow, narration in ElevenLabs, music, CapCut edit, thumbnail and title ('cria um vídeo de boneco de palito', 'vídeo de stickman com IA', 'short animado com IA de graça', 'canal dark animado', 'roteiro e prompts para Google Flow').",
+  "description": "Teaches the method for making a faceless animated story short (stickman or 2D characters): story, consistent cast, short clips chained by last frame, expressive narration, calm music, edit, thumbnail, titles and the AI-content label. The technology is chosen with you at run time.",
   "author": {
     "name": "lukeware-hub"
   },

@@ -4,17 +4,32 @@
 
 Um plugin do Claude Code com uma skill, `stickman-shorts`.
 
-Faz um short animado sem rosto (boneco de palito ou personagens 2D simples) com ferramentas grátis. O Claude escreve a história, o elenco, os prompts de personagens e de clipes, a narração, o prompt da thumbnail, cinco títulos e a descrição, e salva tudo em um arquivo Markdown. Depois guia você nos passos manuais no Google Flow, ElevenLabs, uma ferramenta de música e CapCut.
+Ensina o método para fazer um short animado de história sem rosto (boneco de palito ou personagens 2D): história, elenco consistente, clipes curtos encadeados pelo último quadro, narração expressiva, música calma, edição, miniatura, títulos e o aviso de conteúdo de IA. A tecnologia é escolhida com você na hora de rodar.
+
+## O que o agente aprende
+
+Depois desta skill o agente sabe guiar você de uma página vazia até um short animado de história sem rosto (boneco de palito ou personagens 2D simples) pronto. O método, em etapas neutras de tecnologia:
+
+1. Briefing: duração, idioma, formato, tema.
+2. Ideias e história: dez ideias, uma escolhida, com escalada e reviravolta.
+3. Elenco e referências consistentes dos personagens.
+4. Cena dividida em clipes curtos, cada um começando no último quadro do anterior.
+5. Roteiro de narração sem marcas de tempo e voz expressiva.
+6. Música de fundo calma que não assusta.
+7. Edição com sincronia, legendas e níveis.
+8. Miniatura, títulos e descrição.
+9. Arquivo do pacote e o aviso de conteúdo de IA.
+
+As ferramentas não fazem parte da skill: na hora de rodar ela lista o que cada etapa precisa, detecta o que você tem e pede que você escolha.
 
 ## Vídeos de origem
 
-Esta skill foi aprendida de dois vídeos (ela escreve os próprios prompts; os prompts mestre dos criadores não foram mostrados):
+Esta skill foi aprendida de:
 
 
 ## Requisitos
 
 - [Claude Code](https://docs.claude.com/en/docs/claude-code)
-- Contas grátis das ferramentas que você usa à mão: Google Flow (imagens e clipes), ElevenLabs (narração), Gemini ou outra ferramenta de música, e CapCut ou outro editor.
 
 ## Instalação
 
@@ -40,19 +55,31 @@ Depois **abra uma nova sessão do Claude Code** (ou reinicie o app) para a skill
 
 ## Como usar
 
-Peça ao Claude Code com suas palavras; a skill é escolhida pela descrição. Exemplos:
+Peça ao Claude Code com suas palavras; a skill é escolhida pela descrição. Na hora de rodar, ela lista o que cada
+etapa precisa, detecta o que você já tem e pergunta qual tecnologia usar.
 
-- "faz um short de boneco de palito sobre a história do Egito"
-- "cria um vídeo animado de stickman com IA grátis"
-- "roteiro e prompts para Google Flow de um canal dark animado"
-
-O Claude pergunta a duração (30 s a 1 min), o idioma e o tema (ou sugere 10 ideias), escreve o pacote e depois guia você pelas ferramentas.
+| Você pede | O que acontece |
+|---|---|
+| "cria um vídeo de boneco de palito" | Ela faz o briefing, propõe dez ideias e monta história, elenco, prompts e narração. |
+| "short animado com IA, 30 segundos, ferramentas grátis" | Ela planeja três clipes encadeados e pergunta quais ferramentas você quer para cada capacidade. |
+| "canal dark animado, ideias de história" | Ela para nas ideias e dá dez opções para você escolher. |
 
 ## Limites
 
-- O Claude não gera o vídeo: você roda Google Flow, ElevenLabs e CapCut manualmente.
-- Créditos grátis e nomes de ferramentas ou modelos (Omni Flash, Nano Banana etc.) mudam sempre; use o equivalente atual.
-- Tudo é gerado por IA: marque como conteúdo sintético ou alterado ao publicar.
+- Ela não gera mídia sozinha; escreve o material e guia as ferramentas que você escolher.
+- Não edita um vídeo que você já tem nem baixa vídeos.
+- Não promete créditos grátis nem ganhos; as faixas gratuitas mudam.
+
+## Exemplos vistos na fonte (podem estar desatualizados)
+
+Vistos em dois vídeos de novembro de 2026; são exemplos, não requisitos, e podem estar desatualizados:
+
+- Chatbots para história e prompts: ChatGPT (também Gemini ou Claude).
+- Imagens e clipes de vídeo: Google Flow (Omni Flash para vídeo, Nano Banana para imagens).
+- Narração: ElevenLabs.
+- Música: opção de música do Gemini.
+- Edição: CapCut (também Premiere ou Final Cut).
+- Os dois vídeos distribuíam um prompt mestre pronto (por comentário ou página na Hotmart); esta skill não usa nenhum deles e escreve o próprio.
 
 ## Atualizar e desinstalar
 
