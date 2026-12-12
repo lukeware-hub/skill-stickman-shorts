@@ -11,8 +11,8 @@ Every entry is a suggestion, never a requirement. "Seen in A" = <channel>, https
 
 ## Stage 3: Cast and consistent character references (image generator)
 
-- Seen in B, as of 2026-12: Google Flow in image mode, with its agent mode to generate all character sheets from several prompts at once (it made more than three images; extra images are fine). Character sheet on a plain light background in 16:9. A variation (another outfit) was asked for and then dropped to keep the base look. The chosen images were attached back to the chatbot so it could write animation prompts for them.
-- Prompt pattern: one prompt per character, "character sheet, plain light background, 16:9, same simple 2D stickman style".
+- Seen in B, as of 2026-12: Google Flow in image mode, with its agent mode to generate all character sheets from several prompts at once (it made more than three images; extra images are fine). Character sheets in 16:9. A variation (another outfit) was asked for and then dropped to keep the base look. The chosen images were attached back to the chatbot so it could write animation prompts for them.
+- Prompt pattern: one prompt per character, "character sheet, 16:9, same simple 2D stickman style".
 - Alternative: any image generator that keeps a character consistent from references.
 
 ## Stage 4: Clips chained by last frame (video generator)
@@ -20,7 +20,7 @@ Every entry is a suggestion, never a requirement. "Seen in A" = <channel>, https
 - Seen in A, as of 2026-12: Google Flow, video mode, "Ingredients" option, aspect 9:16, model Omni Flash 1.1, duration 10 s, outputs x1 (one generation, to save credits on a free account). Three 10 s clips for a 30 s video. Clip 1: paste prompt, generate. Next clips: open the previous clip, go to its final frame, click "save frame" (image icon), drag that frame in, paste the next prompt, generate. Download in order. A free account has limited credits that depend on the model.
 - Seen in B, as of 2026-12: Flow with the character images marked in the prompt (image 1 = first character, and so on), video, Omni Flash, 9:16, 10 s; repeat per scene, download all.
 - Visual style seen in both: 3D-like backgrounds with 2D animated characters acting out exactly what the narrator says.
-- Prompt pattern seen: each prompt names characters, setting, actions in order, camera, style, says it continues the previous clip, and ends on a stated final pose.
+- Prompt pattern (forge advice, not shown in the videos): each prompt names characters, setting, actions in order, camera, style, says it continues the previous clip, and ends on a stated final pose.
 - Alternative: any image-to-video generator with a start-image input; a frame can also be extracted with a video editor or a command such as `ffmpeg -sseof -0.1 -i clip.mp4 -frames:v 1 last.png`.
 
 ## Stage 5: Narration (text-to-speech)
