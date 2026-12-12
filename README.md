@@ -79,6 +79,7 @@ As seen in two videos from November 2026; these are examples, not requirements, 
 - Narration: ElevenLabs.
 - Music: Gemini's music option.
 - Edit: CapCut (also Premiere or Final Cut).
+- Per-stage examples (tools, settings, prompt patterns) are in `skills/stickman-shorts/references/examples.md`; the skill offers them as options at run time.
 - Both videos gave away a ready-made master prompt (through a comment or a Hotmart page); this skill does not use them and writes its own.
 
 ## Update and uninstall

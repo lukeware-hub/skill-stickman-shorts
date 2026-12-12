@@ -79,6 +79,7 @@ Vistos em dois vídeos de novembro de 2026; são exemplos, não requisitos, e po
 - Narração: ElevenLabs.
 - Música: opção de música do Gemini.
 - Edição: CapCut (também Premiere ou Final Cut).
+- Exemplos por etapa (ferramentas, configurações, padrões de prompt) estão em `skills/stickman-shorts/references/examples.md`; a skill os oferece como opções na hora de rodar.
 - Os dois vídeos distribuíam um prompt mestre pronto (por comentário ou página na Hotmart); esta skill não usa nenhum deles e escreve o próprio.
 
 ## Atualizar e desinstalar

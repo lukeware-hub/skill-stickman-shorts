@@ -99,7 +99,8 @@ Decide the tools with the person, never assume them.
 2. Detect what the person already has or uses: ask, and check what is installed or logged in when that is possible. Prefer tools with a free tier when the person wants to spend nothing.
 3. For each capability, offer the options as one multiple-choice question: the recommended one first with the reason (fits what they have, free allowance, quality, effort), then at most two others. The person decides.
 4. If a capability has no option the person can use, say so, and offer a manual route or a different stage order instead of inventing a workaround.
-5. Tell the person that tools and free tiers change quickly, and record the final choices at the top of the package file.
+5. Read `references/examples.md` (next to this file) and suggest the paths it lists for each capability as options, recommended first. Those examples are dated and may be outdated: the person decides, and if an example looks outdated or unavailable, say so and offer a current alternative.
+6. Tell the person that tools and free tiers change quickly, and record the final choices at the top of the package file.
 
 The agent writes the creative material and gives one step at a time when asked; the person does the clicking in the chosen tools unless a tool can be driven directly.
 
